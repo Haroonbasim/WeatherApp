@@ -1,9 +1,22 @@
 import { MapContainer, Marker, TileLayer, useMap } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
+import { icon } from "leaflet";
+import pin from "leaflet/dist/images/marker-icon.png";
+import pinRetina from "leaflet/dist/images/marker-icon-2x.png";
+import shadow from "leaflet/dist/images/marker-shadow.png";
 import type { Coords } from "../types";
 import { useEffect } from "react";
 import { MaptilerLayer, MapStyle } from "@maptiler/leaflet-maptilersdk";
 const API_KEY = import.meta.env.VITE_API_KEY;
+
+const locationPin = icon({
+  iconUrl: pin,
+  iconRetinaUrl: pinRetina,
+  shadowUrl: shadow,
+  iconSize: [25, 41],
+  iconAnchor: [12, 41],
+  shadowSize: [41, 41],
+});
 
 type Props = {
   coords: Coords;
@@ -25,7 +38,7 @@ export default function Map({ coords, onMapClick, mapType }: Props) {
         opacity={0.7}
         url={`https://tile.openweathermap.org/map/${mapType}/{z}/{x}/{y}.png?appid=${API_KEY}`}
       />
-      <Marker position={[lat, lon]} />
+      <Marker position={[lat, lon]} icon={locationPin} alt="Selected location" />
     </MapContainer>
   );
 }
