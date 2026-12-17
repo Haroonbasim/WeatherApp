@@ -23,7 +23,7 @@ function App() {
   const [coordinates, setCoords] = useState<Coords>({ lat: 50, lon: 45 })
   const [location, setLocation] = useState("Faisalabad")
   const [mapType, setMapType] = useState("clouds_new")
-  const [isSidePanelOpen, setIsSidePanelOpen] = useState(() => window.matchMedia("(min-width: 64rem)").matches)
+  const [isSidePanelOpen, setIsSidePanelOpen] = useState(false)
 
   const { data: geocodeData } = useQuery({
     queryKey: ["geocode", location],
@@ -43,8 +43,8 @@ function App() {
   return (
     <>
       <MobileHeader setIsSidePanelOpen={setIsSidePanelOpen} />
-      <div className={`flex flex-col gap-8 pt-4 p-8 xs:pt-8 2xl:h-screen 2xl:min-h-[1120px] ${isSidePanelOpen ? "lg:mr-(--sidebar-width)" : ""}`}>
-        <div className="flex flex-col gap-4 xs:flex-row xs:flex-wrap xs:gap-8">
+      <div className="flex flex-col gap-8 pt-4 p-8 xs:pt-8 lg:w-[calc(100dvw-var(--sidebar-width))] 2xl:h-screen 2xl:min-h-[1120px]">
+        <div className="flex flex-col gap-4 xs:flex-row xs:gap-8">
           <div className="flex flex-col md:flex-row gap-2 md:gap-4">
             <h1 className="text-2xl font-semibold">Location: </h1>
             <LocationDropdown location={location} setLocation={setLocation} />
@@ -60,13 +60,10 @@ function App() {
               <LightDarkToggle />
             </div>
             <button
-              aria-label="Toggle air pollution panel"
-              aria-expanded={isSidePanelOpen}
-              aria-controls="air-pollution"
-              onClick={() => setIsSidePanelOpen(open => !open)}
+              onClick={() => setIsSidePanelOpen(true)}
               className="hidden xs:block"
             >
-              <Hamburger className="dark:invert size-6" />
+              <Hamburger className="dark:invert size-6 lg:hidden" />
             </button>
           </div>
         </div>

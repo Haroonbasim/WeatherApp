@@ -1,11 +1,10 @@
-import { MapContainer, Marker, TileLayer, useMap, useMapEvents } from "react-leaflet";
+import { MapContainer, Marker, TileLayer, useMap } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import { icon } from "leaflet";
 import pin from "leaflet/dist/images/marker-icon.png";
 import pinRetina from "leaflet/dist/images/marker-icon-2x.png";
 import shadow from "leaflet/dist/images/marker-shadow.png";
 import type { Coords } from "../types";
-import { useTheme } from "./ThemeProvider";
 import { useEffect } from "react";
 import { MaptilerLayer, MapStyle } from "@maptiler/leaflet-maptilersdk";
 const API_KEY = import.meta.env.VITE_API_KEY;
@@ -51,31 +50,22 @@ function MapClick({
   onMapClick: (lat: number, lon: number) => void;
   coords: Coords;
 }) {
-  const map = useMapEvents({
-    click({ latlng }) {
-      onMapClick(latlng.lat, latlng.lng);
-    },
+  const map = useMap();
+  map.panTo([coords.lat, coords.lon]);
+
+  map.on("click", (e) => {
+    const { lat, lng } = e.latlng;
+    onMapClick(lat, lng);
   });
-
-  useEffect(() => {
-    map.panTo([coords.lat, coords.lon]);
-  }, [map, coords.lat, coords.lon]);
-
-  useEffect(() => {
-    const observer = new ResizeObserver(() => map.invalidateSize({ animate: false }));
-    observer.observe(map.getContainer());
-    return () => observer.disconnect();
-  }, [map]);
 
   return null;
 }
 function MapTileLayer() {
   const map = useMap()
-  const { theme } = useTheme()
 
   useEffect(() => {
     const tileLayer = new MaptilerLayer({
-      style: theme === "dark" ? MapStyle.BASIC.DARK : MapStyle.BASIC.LIGHT,
+      style: MapStyle.BASIC.DARK, // or MapStyle.DATAVIZ.DARK
       apiKey: "oPTiSSZXFevWtCz7T8pM",
     })
 
@@ -84,7 +74,7 @@ function MapTileLayer() {
     return () => {
       map.removeLayer(tileLayer)
     }
-  }, [map, theme])
+  }, [map])
 
   return null
 }

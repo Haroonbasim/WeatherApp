@@ -20,15 +20,13 @@ export default function SidePanel(props: Props) {
   const { isSidePanelOpen, setIsSidePanelOpen } = props
   return (
     <div
-      id="air-pollution"
-      inert={!isSidePanelOpen}
       className={clsx(
-        "fixed top-0 right-0 h-screen w-(--sidebar-width) max-w-full shadow-md bg-sidebar z-1001 py-8 px-4 overflow-y-scroll transition-transform duration-300",
+        "fixed top-0 right-0 h-screen w-(--sidebar-width) shadow-md bg-sidebar z-1001 py-8 px-4 overflow-y-scroll transition-transform duration-300 lg:translate-x-0!",
         isSidePanelOpen ? "translate-x-0" : "translate-x-full"
       )}
     >
-      <button aria-label="Close air pollution panel" onClick={() => setIsSidePanelOpen(false)}>
-        <Chevron className="dark:invert size-8 -ml-2" />
+      <button onClick={() => setIsSidePanelOpen(false)}>
+        <Chevron className="dark:invert size-8 -ml-2 lg:hidden" />
       </button>
       <Suspense fallback={<SidePanelSkeleton />}>
         <AirPollution {...props} />

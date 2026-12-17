@@ -10,7 +10,7 @@ export default function MobileHeader({ setIsSidePanelOpen }: Props) {
   return (
     <div className="w-full h-16 p-4 bg-background sticky top-0 xs:hidden flex gap-8 justify-end z-1001">
       <LightDarkToggle />
-      <button aria-label="Open air pollution panel" aria-controls="air-pollution" onClick={() => setIsSidePanelOpen(true)}>
+      <button onClick={() => setIsSidePanelOpen(true)}>
         <Hamburger className="dark:invert size-6" />
       </button>
     </div>
