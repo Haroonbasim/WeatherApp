@@ -1,15 +1,15 @@
 type Props = {
-  mapType: string;
-};
+  mapType: string
+}
 
 export default function MapLegend({ mapType }: Props) {
-  const data = mapTypeData[mapType];
+  const data = mapTypeData[mapType]
 
-  const maxValue = data.stops[data.stops.length - 1].value;
+  const maxValue = data.stops[data.stops.length - 1].value
 
   const gradientStops = data.stops
     .map((stop) => `${stop.color} ${(stop.value / maxValue) * 100}%`)
-    .join(", ");
+    .join(", ")
 
   return (
     <div className="absolute top-4 right-4 z-1000 w-48 xs:w-96 rounded-xl shadow-lg p-4 bg-background/50 border border-accent/70 flex flex-col gap-4">
@@ -29,7 +29,7 @@ export default function MapLegend({ mapType }: Props) {
         </span>
       </div>
     </div>
-  );
+  )
 }
 
 const mapTypeData: Record<
@@ -112,10 +112,10 @@ const mapTypeData: Record<
       { value: 200, color: "rgba(13, 17, 38, 1)" },
     ],
   },
-};
+}
 
 interface ColorStop {
-  value: number;
-  color: string;
-  opacity?: number;
+  value: number
+  color: string
+  opacity?: number
 }
