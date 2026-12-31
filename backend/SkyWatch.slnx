@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SkyWatch.Api/SkyWatch.Api.csproj" />
+    <Project Path="src/SkyWatch.Application/SkyWatch.Application.csproj" />
+    <Project Path="src/SkyWatch.Domain/SkyWatch.Domain.csproj" />
+    <Project Path="src/SkyWatch.Infrastructure/SkyWatch.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SkyWatch.IntegrationTests/SkyWatch.IntegrationTests.csproj" />
+    <Project Path="tests/SkyWatch.UnitTests/SkyWatch.UnitTests.csproj" />
+  </Folder>
+</Solution>
